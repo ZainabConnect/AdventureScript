@@ -1,0 +1,5 @@
+# Test 2
+ITEM lantern
+  DESCRIPTION "An old lantern."
+  ON USE: player.light = true
+END

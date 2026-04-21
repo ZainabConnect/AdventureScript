@@ -1,0 +1,6 @@
+# Test 3
+IF player.light == false THEN
+  PRINT "Too dark."
+ELSE
+  PRINT "You can see."
+END

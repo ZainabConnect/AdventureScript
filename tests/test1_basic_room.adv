@@ -1,0 +1,5 @@
+# Test 1
+ROOM dark_forest
+  DESCRIPTION "A dark forest."
+  EXIT north => castle_gate
+END

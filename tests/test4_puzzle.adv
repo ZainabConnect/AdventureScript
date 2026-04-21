@@ -1,0 +1,5 @@
+# Test 4
+ROOM locked_door
+  DESCRIPTION "A locked door."
+  EXIT north => treasury
+END

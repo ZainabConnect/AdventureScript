@@ -1,0 +1,5 @@
+# Test 5
+ROOM start
+  DESCRIPTION "Adventure begins."
+  EXIT north => forest
+END
