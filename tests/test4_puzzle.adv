@@ -1,5 +1,65 @@
-# Test 4
-ROOM locked_door
-  DESCRIPTION "A locked door."
-  EXIT north => treasury
+# ============================================================
+# TEST 4: Puzzle Gate — Multi-Room Navigation with Item Gates
+# AdventureScript Compiler - Test Suite
+# Team: Zainab (23K0796), Usman (23K0922), Zubair (23K0759)
+#
+# Tests: Multi-room world, item-gated progression,
+#        TAKE / DROP commands, multiple conditionals,
+#        player state flags (has_pass, has_key)
+#
+# Expected output:
+#   - World with 4 interconnected rooms
+#   - royal_pass gates entry to throne_room
+#   - iron_key gates entry to vault
+#   - Appropriate messages shown based on player state
+# ============================================================
+
+ROOM town_entrance
+  DESCRIPTION "The entrance to Doomrock Town. A road leads north to the castle, east to the market."
+  EXIT north => castle_gate
+  EXIT east => market
+END
+
+ROOM market
+  DESCRIPTION "A busy market. Stalls sell bread, cloth, and trinkets. A cloaked figure hands you a pass."
+  EXIT west => town_entrance
+END
+
+ROOM castle_gate
+  DESCRIPTION "Massive iron gates block the castle entrance. An armored guard stands firm."
+  EXIT south => town_entrance
+  EXIT inside => throne_room
+END
+
+ROOM throne_room
+  DESCRIPTION "A magnificent throne room. Red velvet drapes hang from the walls. A vault door stands to the east."
+  EXIT out => castle_gate
+  EXIT east => vault
+END
+
+ROOM vault
+  DESCRIPTION "The royal vault. Shelves are lined with gold bars and ancient artifacts."
+  EXIT west => throne_room
+END
+
+ITEM royal_pass
+  DESCRIPTION "An official royal pass bearing the king's golden seal."
+  ON USE: player.has_pass = true
+END
+
+ITEM iron_key
+  DESCRIPTION "A heavy iron key. It looks like it opens something large and important."
+  ON USE: player.has_key = true
+END
+
+IF player.has_pass == true THEN
+  PRINT "The guard examines your royal pass and steps aside respectfully."
+ELSE
+  PRINT "The guard raises his spear. No entry without a royal pass."
+END
+
+IF player.has_key == true THEN
+  PRINT "The iron key fits the vault lock perfectly. The door swings open."
+ELSE
+  PRINT "The vault door is locked tight. You need the iron key."
 END

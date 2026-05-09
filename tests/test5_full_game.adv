@@ -1,5 +1,68 @@
-# Test 5
-ROOM start
-  DESCRIPTION "Adventure begins."
-  EXIT north => forest
+# ============================================================
+# TEST 5: Full Mini Adventure Game
+# "The Lantern and the Lost Treasure"
+# AdventureScript Compiler - Test Suite
+# Team: Zainab (23K0796), Usman (23K0922), Zubair (23K0759)
+# ============================================================
+
+ROOM village_square
+  DESCRIPTION "You stand in a peaceful village square. Cobblestones glisten after last night's rain. Paths lead north into the forest and east to an old shop."
+  EXIT north => dark_forest
+  EXIT east => old_shop
+END
+
+ROOM old_shop
+  DESCRIPTION "A dusty old curiosity shop. Shelves groan under the weight of strange objects. The shopkeeper smiles and gestures at the items."
+  EXIT west => village_square
+  ITEMS lantern ancient_map health_potion
+END
+
+ROOM dark_forest
+  DESCRIPTION "Ancient trees press in from all sides. Roots snake across the muddy path. A cave entrance is barely visible to the north."
+  EXIT south => village_square
+  EXIT north => cave_entrance
+END
+
+ROOM cave_entrance
+  DESCRIPTION "The gaping mouth of a cave. Cold air breathes out from the darkness within. Strange carvings mark the stone walls."
+  EXIT south => dark_forest
+  EXIT inside => treasure_chamber
+END
+
+ROOM treasure_chamber
+  DESCRIPTION "A wide underground chamber. Stalactites hang from the ceiling. A heavy iron chest sits in the center, and a locked door leads north."
+  EXIT out => cave_entrance
+  EXIT north => secret_vault
+  ITEMS rusty_key
+END
+
+ROOM secret_vault
+  DESCRIPTION "The legendary secret vault! Ancient gold coins and glittering gems fill the room from floor to ceiling. You have found the treasure!"
+  EXIT south => treasure_chamber
+END
+
+ITEM lantern
+  DESCRIPTION "An old brass lantern filled with oil. A small flame flickers inside."
+  ON USE: player.light = true
+END
+
+ITEM rusty_key
+  DESCRIPTION "A rusty iron key covered in green patina. It looks ancient but sturdy."
+  ON USE: player.has_key = true
+END
+
+ITEM health_potion
+  DESCRIPTION "A small glass vial filled with bubbling red liquid. It smells of berries."
+  ON USE: player.health = 100
+END
+
+ITEM ancient_map
+  DESCRIPTION "A crumbling parchment map. It shows a path through the forest to a cave marked with an X."
+  ON USE: player.has_map = true
+END
+
+IF player.light == false THEN
+  PRINT "Warning: The cave is completely dark without a light source. Find the lantern in the old shop first."
+ELSE
+  PRINT "Your lantern lights the way. The cave holds no fear for you now."
 END

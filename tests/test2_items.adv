@@ -1,5 +1,39 @@
-# Test 2
-ITEM lantern
-  DESCRIPTION "An old lantern."
+# ============================================================
+# TEST 2: Item Declaration and ON USE Actions
+# AdventureScript Compiler - Test Suite
+# Team: Zainab (23K0796), Usman (23K0922), Zubair (23K0759)
+#
+# Tests: ITEM block, DESCRIPTION, ON USE with assignment,
+#        multiple items in same program
+#
+# Expected output:
+#   - Items defined: torch, gold_key, healing_herb
+#   - Using torch sets player.light = true
+#   - Using gold_key sets player.has_key = true
+#   - Using healing_herb sets player.health = 100
+# ============================================================
+
+ROOM storage_room
+  DESCRIPTION "A cluttered storage room. Shelves hold all manner of useful objects."
+  EXIT out => village_square
+END
+
+ROOM village_square
+  DESCRIPTION "The village square. People bustle around you."
+  EXIT inside => storage_room
+END
+
+ITEM torch
+  DESCRIPTION "A wooden torch wrapped in oil-soaked cloth. It burns with a steady flame."
   ON USE: player.light = true
+END
+
+ITEM gold_key
+  DESCRIPTION "A small golden key with ornate carvings along its shaft."
+  ON USE: player.has_key = true
+END
+
+ITEM healing_herb
+  DESCRIPTION "A bundle of bright green herbs tied with twine. They smell medicinal."
+  ON USE: player.health = 100
 END

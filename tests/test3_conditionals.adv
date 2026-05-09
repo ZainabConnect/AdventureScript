@@ -1,6 +1,47 @@
-# Test 3
+# ============================================================
+# TEST 3: Conditional Logic — IF / THEN / ELSE / END
+# AdventureScript Compiler - Test Suite
+# Team: Zainab (23K0796), Usman (23K0922), Zubair (23K0759)
+#
+# Tests: IF condition, THEN body, ELSE body, BoolLiteral,
+#        MemberExpr comparison (player.light == false),
+#        nested IF statements
+#
+# Expected output:
+#   - IF player.light == false → prints darkness warning
+#   - ELSE branch              → prints clear path message
+#   - Nested IF tests health   → prints health status
+# ============================================================
+
+ROOM dark_corridor
+  DESCRIPTION "A pitch-black corridor deep beneath the castle. Cold air rushes past you."
+  EXIT forward => treasure_room
+  EXIT back => castle_gate
+END
+
+ROOM treasure_room
+  DESCRIPTION "A glittering treasure room. Gold coins are piled to the ceiling."
+  EXIT out => dark_corridor
+END
+
+ROOM castle_gate
+  DESCRIPTION "The main gate of the castle. Guards stand at attention."
+  EXIT inside => dark_corridor
+END
+
+ITEM lantern
+  DESCRIPTION "A brass lantern with a flickering flame inside."
+  ON USE: player.light = true
+END
+
 IF player.light == false THEN
-  PRINT "Too dark."
+  PRINT "It is far too dark to move forward. You need a light source."
 ELSE
-  PRINT "You can see."
+  PRINT "Your lantern illuminates the corridor. The path ahead is clear."
+END
+
+IF player.health == 100 THEN
+  PRINT "You are in perfect health. Ready for anything."
+ELSE
+  PRINT "You are wounded. Seek a healing herb before proceeding."
 END

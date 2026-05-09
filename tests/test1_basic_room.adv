@@ -1,5 +1,28 @@
-# Test 1
+# ============================================================
+# TEST 1: Basic Room Declaration
+# AdventureScript Compiler - Test Suite
+# Team: Zainab (23K0796), Usman (23K0922), Zubair (23K0759)
+#
+# Tests: ROOM block, DESCRIPTION clause, EXIT declarations
+#
+# Expected output:
+#   - Game starts in village_square
+#   - Player can GO north to reach dark_forest
+#   - Player can GO east to reach blacksmith
+# ============================================================
+
+ROOM village_square
+  DESCRIPTION "You stand in a cobblestone village square. A fountain trickles quietly in the center."
+  EXIT north => dark_forest
+  EXIT east => blacksmith
+END
+
 ROOM dark_forest
-  DESCRIPTION "A dark forest."
-  EXIT north => castle_gate
+  DESCRIPTION "Tall pine trees tower over you. The air smells of pine and damp earth."
+  EXIT south => village_square
+END
+
+ROOM blacksmith
+  DESCRIPTION "A hot forge roars in the corner. The blacksmith hammers rhythmically at glowing metal."
+  EXIT west => village_square
 END
